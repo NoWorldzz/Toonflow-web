@@ -426,7 +426,7 @@ onMounted(() => {
 //跳转官方网站
 async function jumpToWebsite() {
   if (isElectron.value) {
-    await fetch(`toonflow://openurlwithbrowser?url=https://platform.deepseek.com`);
+    await fetch(`halo Drama://openurlwithbrowser?url=https://platform.deepseek.com`);
   } else {
     window.open("https://platform.deepseek.com", "_blank");
   }

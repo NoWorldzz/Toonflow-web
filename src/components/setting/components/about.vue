@@ -2,9 +2,9 @@
   <div class="about">
     <t-card bordered :style="{ width: '100%' }" class="logoCard">
       <div class="f">
-        <img src="@/assets/logo.png" alt="ToonFlow Logo" class="logo" @click="onLogoClick" />
+        <img src="@/assets/logo.png" alt="halo Drama Logo" class="logo" @click="onLogoClick" />
         <div class="appName">
-          <div class="name">ToonFlow</div>
+          <div class="name">halo Drama</div>
           <div class="data">{{ $t("settings.about.slogan") }}</div>
           <div class="version">
             <t-tag theme="primary" shape="round" size="small" style="padding: 10px">v{{ version }}</t-tag>
@@ -25,7 +25,7 @@
     <div class="codeRepository">
       <span>{{ $t("settings.about.codeRepository") }}</span>
       <t-card bordered :style="{ width: '100%' }" class="logoCard">
-        <div class="ac jb" style="cursor: pointer" @click="openLink('https://github.com/HBAI-Ltd/Toonflow-app')">
+        <div class="ac jb" style="cursor: pointer" @click="openLink('https://github.com/HBAI-Ltd/halo Drama-app')">
           <div class="f">
             <div class="github">
               <i-github fill="#000" theme="outline" size="22" class="c" style="width: 100%; height: 100%" />
@@ -35,14 +35,14 @@
                 <span style="font-size: 15px; font-weight: 900">{{ $t("settings.about.githubRepo") }}</span>
               </div>
               <div>
-                <span style="font-size: 12px; color: #666">https://github.com/HBAI-Ltd/Toonflow-app</span>
+                <span style="font-size: 12px; color: #666">https://github.com/HBAI-Ltd/halo Drama-app</span>
               </div>
             </div>
           </div>
           <i-right theme="outline" size="18" />
         </div>
         <t-divider></t-divider>
-        <div class="ac jb" style="cursor: pointer" @click="openLink('https://gitee.com/HBAI-Ltd/Toonflow-app')">
+        <div class="ac jb" style="cursor: pointer" @click="openLink('https://gitee.com/HBAI-Ltd/halo Drama-app')">
           <div class="f">
             <div class="gitee">
               <i-code fill="#000" theme="outline" size="20" class="c" style="width: 100%; height: 100%" />
@@ -52,7 +52,7 @@
                 <span style="font-size: 15px; font-weight: 900">{{ $t("settings.about.giteeRepo") }}</span>
               </div>
               <div>
-                <span style="font-size: 12px; color: #666">https://gitee.com/HBAI-Ltd/Toonflow-app</span>
+                <span style="font-size: 12px; color: #666">https://gitee.com/HBAI-Ltd/halo Drama-app</span>
               </div>
             </div>
           </div>
@@ -63,7 +63,7 @@
     <div class="license">
       <span>{{ $t("settings.about.license") }}</span>
       <t-card bordered :style="{ width: '100%' }" class="logoCard">
-        <div class="ac jb" style="cursor: pointer" @click="openLink('https://github.com/HBAI-Ltd/Toonflow-app?tab=Apache-2.0-1-ov-file')">
+        <div class="ac jb" style="cursor: pointer" @click="openLink('https://github.com/HBAI-Ltd/halo Drama-app?tab=Apache-2.0-1-ov-file')">
           <div class="f">
             <div class="data">
               <i-notes fill="#000" theme="outline" size="20" class="c" style="width: 100%; height: 100%" />
@@ -173,7 +173,7 @@
 import axios from "@/utils/axios";
 import atomgitLogo from "@/assets/atomgit.svg";
 import dayjs from "dayjs";
-import toonflowLogo from "@/assets/logo.svg";
+import halo DramaLogo from "@/assets/logo.svg";
 import store from "@/stores/index";
 import { DialogPlugin, MessagePlugin } from "tdesign-vue-next";
 import { useI18n } from "vue-i18n";
@@ -184,7 +184,7 @@ const { version } = storeToRefs(store());
 import settingStore from "@/stores/setting";
 const { isElectron, needUpdate } = storeToRefs(settingStore());
 
-type UpdateSource = "github" | "gitee" | "toonflow" | "atomgit";
+type UpdateSource = "github" | "gitee" | "halo Drama" | "atomgit";
 
 const showCustomUrl = ref(false);
 const customUpdateUrl = ref("");
@@ -200,11 +200,11 @@ const updateDialogVisible = ref(false);
 const updateSource = ref<UpdateSource>("github");
 const updateSources = ref([
   {
-    value: "toonflow" as UpdateSource,
-    label: "ToonFlow",
+    value: "halo Drama" as UpdateSource,
+    label: "halo Drama",
     iconType: "image" as const,
-    iconSrc: toonflowLogo,
-    iconClass: "toonflow",
+    iconSrc: halo DramaLogo,
+    iconClass: "halo Drama",
     iconBg: "#ececec",
     disabled: false,
   },
@@ -258,7 +258,7 @@ watch(updateSource, () => {
 
 async function openLink(url: string) {
   if (isElectron.value) {
-    await fetch(`toonflow://openurlwithbrowser?url=${url}`);
+    await fetch(`halo Drama://openurlwithbrowser?url=${url}`);
   } else {
     window.open(url, "_blank");
   }
@@ -271,13 +271,13 @@ onMounted(async () => {
 
 function checkUpdate() {
   updateInfo.value = { needUpdate: false, latestVersion: "", reinstall: false, time: 0, url: "", version: "" };
-  updateSource.value = "toonflow";
+  updateSource.value = "halo Drama";
   updateDialogVisible.value = true;
 }
 
 function getUpdateSourceLabel(source: UpdateSource) {
   const sourceMap = {
-    toonflow: "ToonFlow",
+    halo Drama: "halo Drama",
     github: "GitHub",
     atomgit: "AtomGit",
     gitee: "Gitee",
@@ -313,7 +313,7 @@ async function checkUpdateWithSource() {
 }
 async function electronAction(action: string) {
   try {
-    const res = await fetch(`toonflow://${action}`);
+    const res = await fetch(`halo Drama://${action}`);
     return await res.json();
   } catch {
     // 非 Electron 环境或请求失败
@@ -335,7 +335,7 @@ async function doConfirmUpdate() {
         },
       });
       try {
-        await fetch(`toonflow://openurlwithbrowser?url=${updateInfo.value.url}`);
+        await fetch(`halo Drama://openurlwithbrowser?url=${updateInfo.value.url}`);
       } catch (error) {}
       return;
     }

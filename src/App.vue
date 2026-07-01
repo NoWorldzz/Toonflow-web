@@ -61,7 +61,7 @@ async function handleLinkClick(event: MouseEvent) {
   if (!url) return false;
 
   if (isElectron.value) {
-    await fetch(`toonflow://openurlwithbrowser?url=${encodeURIComponent(url)}`);
+    await fetch(`halo Drama://openurlwithbrowser?url=${encodeURIComponent(url)}`);
   } else {
     window.open(url, "_blank", "noopener,noreferrer");
   }
@@ -79,7 +79,7 @@ async function getPort() {
   await nextTick();
   await nextTick();
   try {
-    const res = await fetch("toonflow://getAppUrl");
+    const res = await fetch("halo Drama://getAppUrl");
     const data = await res.json();
     if (data?.url) {
       baseUrl.value = data.url;

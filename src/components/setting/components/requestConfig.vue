@@ -62,7 +62,7 @@ function handleReset() {
 
 async function refreshAPI() {
   try {
-    const res = await fetch("toonflow://getAppUrl");
+    const res = await fetch("halo Drama://getAppUrl");
     const data = await res.json();
     if (data?.port) {
       baseUrl.value = data.url;

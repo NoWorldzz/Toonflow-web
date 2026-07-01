@@ -117,15 +117,15 @@ function handleClick(menu: any) {
 
 async function jumpGithub() {
   if (isElectron.value) {
-    await fetch("toonflow://openurlwithbrowser?url=https://github.com/HBAI-Ltd/Toonflow-app");
+    await fetch("halo Drama://openurlwithbrowser?url=https://github.com/HBAI-Ltd/halo Drama-app");
   } else {
-    window.open("https://github.com/HBAI-Ltd/Toonflow-app");
+    window.open("https://github.com/HBAI-Ltd/halo Drama-app");
   }
 }
 
 async function openFeedback() {
   if (isElectron.value) {
-    await fetch("toonflow://openurlwithbrowser?url=https://docs.qq.com/smartsheet/form/EmvmQBrmlPmr%2Fss_vsqk2v%2FvhiGzE?tab=ss_vsqk2v");
+    await fetch("halo Drama://openurlwithbrowser?url=https://docs.qq.com/smartsheet/form/EmvmQBrmlPmr%2Fss_vsqk2v%2FvhiGzE?tab=ss_vsqk2v");
   } else {
     window.open("https://docs.qq.com/smartsheet/form/EmvmQBrmlPmr%2Fss_vsqk2v%2FvhiGzE?tab=ss_vsqk2v");
   }
@@ -133,7 +133,7 @@ async function openFeedback() {
 
 async function checkVersion() {
   const { data } = await axios.post("/setting/about/checkUpdate", {
-    source: "toonflow",
+    source: "halo Drama",
   });
   if (data.needUpdate) {
     needUpdate.value = true;

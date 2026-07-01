@@ -4,7 +4,7 @@
       <!-- 欢迎首页 -->
       <template v-if="currentStep === 0">
         <div class="welcomePage">
-          <img src="@/assets/logo.png" alt="ToonFlow Logo" class="welcomeLogo" />
+          <img src="@/assets/logo.png" alt="halo Drama Logo" class="welcomeLogo" />
           <h1 class="welcomeTitle">{{ $t("hello.welcomeTitle") }}</h1>
           <p class="welcomeDesc">{{ $t("hello.welcomeDesc") }}</p>
           <t-button theme="primary" size="large" @click="currentStep = 1">{{ $t("hello.startConfig") }}</t-button>
@@ -142,9 +142,9 @@ function handleFinish() {
 
 async function jumpGithub() {
   if (isElectron.value) {
-    await fetch("toonflow://openurlwithbrowser?url=https://github.com/HBAI-Ltd/Toonflow-app");
+    await fetch("halo Drama://openurlwithbrowser?url=https://github.com/HBAI-Ltd/halo Drama-app");
   } else {
-    window.open("https://github.com/HBAI-Ltd/Toonflow-app");
+    window.open("https://github.com/HBAI-Ltd/halo Drama-app");
   }
 }
 </script>
