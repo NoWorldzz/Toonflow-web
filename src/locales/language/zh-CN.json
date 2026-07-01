@@ -1645,7 +1645,7 @@
   },
   "login": {
     "slogan": "智能短剧创作平台",
-    "tips": "默认账号：admin / admin123",
+    "tips": "请输入您的账号密码登录",
     "settings": "服务器设置",
     "requestAddress": "请求地址",
     "username": "用户名",

@@ -191,24 +191,13 @@ const customUpdateUrl = ref("");
 const logoClickCount = ref(0);
 let logoClickTimer: ReturnType<typeof setTimeout> | null = null;
 
+// 彩蛋已移除：不再通过点击 logo 3 次开启自定义更新地址
 function onLogoClick() {
-  logoClickCount.value++;
-  if (logoClickCount.value === 1) {
-    logoClickTimer = setTimeout(() => {
-      logoClickCount.value = 0;
-    }, 3000);
-  }
-  if (logoClickCount.value >= 3) {
-    logoClickCount.value = 0;
-    if (logoClickTimer) clearTimeout(logoClickTimer);
-    if (showCustomUrl.value) return;
-    showCustomUrl.value = true;
-    MessagePlugin.info("已开启自定义更新地址");
-  }
+  // no-op: easter egg removed
 }
 
 const updateDialogVisible = ref(false);
-const updateSource = ref<UpdateSource>("toonflow");
+const updateSource = ref<UpdateSource>("github");
 const updateSources = ref([
   {
     value: "toonflow" as UpdateSource,

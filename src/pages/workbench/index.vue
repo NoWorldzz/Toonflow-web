@@ -167,14 +167,15 @@ async function checkVersion() {
 
 let checkVersionTimer: ReturnType<typeof setInterval> | null = null;
 
+// 自动版本检查已禁用 - 用户可通过设置页面手动检查更新
 function startVersionCheck() {
-  checkVersion();
-  checkVersionTimer = setInterval(
-    () => {
-      checkVersion();
-    },
-    2 * 60 * 1000,
-  );
+  // checkVersion();
+  // checkVersionTimer = setInterval(
+  //   () => {
+  //     checkVersion();
+  //   },
+  //   2 * 60 * 1000,
+  // );
 }
 
 function stopVersionCheck() {
