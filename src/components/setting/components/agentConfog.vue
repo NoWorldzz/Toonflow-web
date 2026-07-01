@@ -238,7 +238,7 @@ function confirmConfig() {
     modelName: currentItem.value?.modelName,
     vendorId: selectValue.value.split(/:(.+)/)[0],
     desc: currentItem.value?.desc,
-    temperature: currentItem.value?.temperature ?? 1,
+    temperature: currentItem.value?.temperature ?? 1.2,
     maxOutputTokens: currentItem.value?.maxOutputTokens ?? 0,
   };
   axios
@@ -307,7 +307,7 @@ const batchModelValues = reactive<any>({});
 const batchModelLabels = reactive<any>({});
 const batchGlobalModel = ref<string>("");
 const batchGlobalLabel = ref<string>("");
-const batchSettings = ref({ temperature: 1, maxOutputTokens: 0 });
+const batchSettings = ref({ temperature: 1.2, maxOutputTokens: 0 });
 const batchMaxTokenMode = ref<"auto" | "manual">("auto");
 const batchLoading = ref(false);
 
@@ -401,7 +401,7 @@ function batchSetting() {
   batchSelectedRaw.value = [];
   if (advancedModelData.value && advancedModelData.value.length) {
     const first = advancedModelData.value[0];
-    batchSettings.value.temperature = first.temperature ?? 1;
+    batchSettings.value.temperature = first.temperature ?? 1.2;
     batchSettings.value.maxOutputTokens = first.maxOutputTokens ?? 0;
     batchMaxTokenMode.value = batchSettings.value.maxOutputTokens === 0 ? "auto" : "manual";
     // 初始化每个模型的选择值
@@ -412,7 +412,7 @@ function batchSetting() {
     batchGlobalModel.value = first.modelName ?? "";
     batchGlobalLabel.value = first.model ?? "";
   } else {
-    batchSettings.value.temperature = 1;
+    batchSettings.value.temperature = 1.2;
     batchSettings.value.maxOutputTokens = 0;
     batchMaxTokenMode.value = "auto";
   }

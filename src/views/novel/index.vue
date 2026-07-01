@@ -29,6 +29,18 @@
         </t-button>
       </div>
     </div>
+    <div v-if="analysisTotal > 0" class="progressBar ac">
+      <t-progress
+        :percentage="analysisProgress"
+        :label="`${analysisCompleted}/${analysisTotal}`"
+        theme="line"
+        :color="{ from: '#0052d9', to: '#00a870' }"
+        style="flex: 1; margin-right: 12px" />
+      <span class="progressTip">
+        <template v-if="analysisInProgress > 0">{{ $t("workbench.novel.analyzing") }} {{ analysisInProgress }}</template>
+        <template v-else>{{ $t("workbench.novel.analysisDone") }}</template>
+      </span>
+    </div>
     <t-table
       ref="tableRef"
       style="margin-top: 10px; flex: 1; display: flex; flex-direction: column"
@@ -275,6 +287,7 @@ function startEventAnalysis() {
     body: $t("workbench.novel.msg.eventAnalysisBody", { count: selectedRowKeys.value.length }),
     onConfirm: () => {
       dialog.destroy();
+      analysisTotal.value = selectedRowKeys.value.length;
       axios
         .post("/novel/event/generateEvents", {
           projectId: project.value?.id!,
@@ -289,8 +302,25 @@ function startEventAnalysis() {
   });
 }
 
+// 分析进度追踪
+const analysisTotal = ref(0);
+const analysisCompleted = computed(() => tableData.value.filter((item) => item.eventState === 1).length);
+const analysisFailed = computed(() => tableData.value.filter((item) => item.eventState === -1).length);
+const analysisInProgress = computed(() => tableData.value.filter((item) => item.eventState === 0).length);
+const analysisProgress = computed(() => {
+  if (analysisTotal.value === 0) return 0;
+  return Math.round(((analysisCompleted.value + analysisFailed.value) / analysisTotal.value) * 100);
+});
+
+// 监控分析完成时重置计数
+watch([analysisCompleted, analysisFailed, analysisInProgress], ([comp, fail, prog]) => {
+  if (prog === 0 && analysisTotal.value > 0 && (comp + fail) >= analysisTotal.value) {
+    analysisTotal.value = 0;
+  }
+});
+
 const notCompultedData = computed(() => {
-  return tableData.value.filter((item) => !item.eventState);
+  return tableData.value.filter((item) => item.eventState === 0);
 });
 
 // 轮询相关
@@ -355,6 +385,18 @@ onUnmounted(() => {
   padding-bottom: 16px;
   .headBtn {
     margin-top: 20px;
+  }
+  .progressBar {
+    margin-top: 12px;
+    padding: 8px 12px;
+    background: var(--td-bg-color-container);
+    border-radius: 6px;
+    border: 1px solid var(--td-component-border);
+  }
+  .progressTip {
+    font-size: 13px;
+    color: var(--td-text-color-secondary);
+    white-space: nowrap;
   }
 }
 :deep(.t-table__content) {

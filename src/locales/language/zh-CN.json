@@ -767,6 +767,8 @@
       "search": "搜索",
       "generating": "生成中...",
       "genFailed": "生成失败",
+      "analyzing": "分析中",
+      "analysisDone": "分析完成",
       "viewDetail": "查看详情",
       "none": "无",
       "edit": "编辑",

@@ -158,7 +158,8 @@ function generateEvent() {
       window.$message.success($t('workbench.novel.event.msg.generateSuccess'));
     })
     .catch((e) => {
-      window.$message.error((e as Error).message);
+      // axios 拦截器已统一提示错误消息，此处只记录日志
+      console.error("生成事件失败:", e);
     })
     .finally(() => {
       isGenerating.value = false;

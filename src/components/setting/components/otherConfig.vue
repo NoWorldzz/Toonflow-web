@@ -34,6 +34,7 @@
           auto-width
           :suffix="$t('settings.other.count')"
           :min="1"
+          :max="200"
           v-model="otherSetting.assetsBatchGenereateSize"
           :allowInputOverLimit="false"
           :placeholder="$t('settings.other.inputCount')" />

@@ -552,6 +552,8 @@
       "search": "搜尋",
       "generating": "生成中...",
       "genFailed": "生成失敗",
+      "analyzing": "分析中",
+      "analysisDone": "分析完成",
       "none": "無",
       "edit": "編輯",
       "delete": "刪除",

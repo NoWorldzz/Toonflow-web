@@ -85,7 +85,16 @@
               {{ $t("settings.vendor.addManually") }}
             </t-button>
           </div>
-          <t-card v-for="(item, index) in vendorModels" :key="index" class="modelCard">
+          <!-- 模型类型筛选 -->
+          <div class="modelFilter" v-if="vendorModels.length > 0">
+            <t-radio-group variant="default-filled" v-model="modelTypeFilter" size="small">
+              <t-radio-button value="all">{{ $t("settings.vendor.all") }}</t-radio-button>
+              <t-radio-button value="text">{{ $t("settings.vendor.textModel") }}</t-radio-button>
+              <t-radio-button value="image">{{ $t("settings.vendor.imageModel") }}</t-radio-button>
+              <t-radio-button value="video">{{ $t("settings.vendor.videoModel") }}</t-radio-button>
+            </t-radio-group>
+          </div>
+          <t-card v-for="(item, index) in filteredVendorModels" :key="index" class="modelCard">
             <div class="topInfo jb ac">
               <div class="modelCardNameWrap">
                 <t-avatar v-if="getModelLogo(item.modelName)" size="24px" shape="round" :image="getModelLogo(item.modelName)!" />
@@ -522,6 +531,11 @@ onMounted(() => {
 const activeVendorId = ref<string>();
 const currentVendor = computed(() => vendorList.value.find((v) => v.id === activeVendorId.value));
 const vendorModels = computed(() => currentVendor.value?.models || currentVendor.value?.model || []);
+const modelTypeFilter = ref<string>("all");
+const filteredVendorModels = computed(() => {
+  if (modelTypeFilter.value === "all") return vendorModels.value;
+  return vendorModels.value.filter((m) => m.type === modelTypeFilter.value);
+});
 const requiredInputs = computed(() => currentVendor.value?.inputs?.filter((input) => input.required) || []);
 const optionalInputs = computed(() => currentVendor.value?.inputs?.filter((input) => !input.required) || []);
 
@@ -1284,6 +1298,10 @@ function handleFileChange(e: Event) {
       height: 95%;
       padding-right: 10px;
       overflow-y: auto;
+      .modelFilter {
+        margin-top: 8px;
+        margin-bottom: 12px;
+      }
       .modelCard {
         width: 100%;
         margin-top: 10px;

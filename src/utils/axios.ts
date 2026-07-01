@@ -20,7 +20,19 @@ instance.interceptors.request.use(function (config) {
 
 instance.interceptors.response.use(
   function (response) {
-    return response.data;
+    const data = response.data;
+    // 检查业务状态码：当 code >= 400 时视为业务错误，提取 message 并 reject
+    if (data && typeof data === "object" && "code" in data && data.code >= 400) {
+      const errMsg = data.message || "请求失败";
+      const err = new Error(errMsg);
+      (err as any).code = data.code;
+      (err as any).data = data.data;
+      (err as any)._isBizError = true;
+      // 全局提示业务错误
+      MessagePlugin.error(errMsg);
+      return Promise.reject(err);
+    }
+    return data;
   },
   function (error) {
     if (error.status === 401) {
@@ -28,12 +40,21 @@ instance.interceptors.response.use(
       router.push("/login");
       MessagePlugin.error(window.$t("common.sessionExpired"));
     }
-    if (error.message.includes("Network Error") || error.response.data?.message === "Network Error") {
+
+    // 从多种来源提取错误消息
+    const errorMessage =
+      error?.response?.data?.message ||
+      error?.response?.data?.error?.message ||
+      (typeof error?.response?.data === "string" ? error.response.data : null) ||
+      error?.message ||
+      "未知错误";
+
+    if (error.message?.includes("Network Error") || error?.response?.data?.message === "Network Error") {
       NotifyPlugin.error({
         title: "Network Error",
         closeBtn: true,
-        duration: 3000, // 不自动关闭，让用户有时间看
-        className: "customNotifyFull", // 自定义类名
+        duration: 3000,
+        className: "customNotifyFull",
         content: () =>
           h("div", [
             h("div", { style: { marginBottom: "8px" } }, "网络连接失败，请依次尝试："),
@@ -66,9 +87,14 @@ instance.interceptors.response.use(
             ]),
           ]),
       });
+      return Promise.reject(new Error(errorMessage));
     }
 
-    return Promise.reject(error?.response?.data ?? error);
+    // HTTP 错误：包装为带明确 message 的 Error，由业务层决定是否提示
+    const normalizedErr = new Error(errorMessage);
+    (normalizedErr as any).status = error?.response?.status;
+    (normalizedErr as any).data = error?.response?.data;
+    return Promise.reject(normalizedErr);
   },
 );
 
